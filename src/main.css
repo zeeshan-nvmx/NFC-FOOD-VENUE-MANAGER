@@ -1,0 +1,188 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  background: #ffffff;
+  line-height: 1.6;
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation active state - Shadcn black theme */
+.active {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Horizontal navigation active state - Shadcn black theme */
+.nav-active {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+  font-weight: 600;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Utility classes */
+.disabled-row {
+  color: #e53e3e;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Global input styles - Shadcn inspired */
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: "Inter", sans-serif;
+  transition: all 0.2s ease;
+  margin-bottom: 1rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #0a0a0a;
+  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #a1a1aa;
+}
+
+input:disabled, select:disabled, textarea:disabled {
+  background: #f4f4f5;
+  color: #a1a1aa;
+  cursor: not-allowed;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+select {
+  cursor: pointer;
+}
+
+/* Button styles - Shadcn black theme */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: #0a0a0a;
+  color: white;
+}
+
+button:hover {
+  background: #262626;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+button:active {
+  background: #000000;
+}
+
+button:disabled {
+  background: #a1a1aa;
+  color: white;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+button:disabled:hover {
+  background: #a1a1aa;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Form labels - Shadcn style */
+label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0a0a0a;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  display: block;
+}
+
+label:first-child {
+  margin-top: 0;
+}
+
+/* Form groups */
+.form-group, form > div {
+  margin-bottom: 1.5rem;
+}
+
+/* Form containers */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}

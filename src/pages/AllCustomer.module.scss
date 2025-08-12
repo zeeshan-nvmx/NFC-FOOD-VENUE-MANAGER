@@ -1,0 +1,26 @@
+@use "../global/colors" as c;
+
+.main {
+  width: 100%;
+  background-color: c.$Color-background;
+  height: 100vh;
+  overflow-y: auto;
+
+  .btnContainer {
+    display: flex;
+    gap: 20px;
+
+    .btn {
+      background-color: c.$Color-primary;
+      color: white;
+      height: 40px;
+      width: 150px;
+      border: none;
+    }
+
+  }
+
+  .container {
+    display: flex;
+  }
+}

@@ -1,0 +1,79 @@
+@use "../../global/colors" as c;
+@use "../../global/mixin" as m;
+
+.main {
+  @include m.globalFormContainer();
+  max-width: 600px;
+  margin: 0 auto;
+
+  form {
+    .formGrid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .inputGroup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: c.$Color-text-primary;
+      }
+
+      input,
+      select,
+      textarea {
+        @include m.globalInput();
+      }
+
+      small {
+        color: c.$Color-text-muted;
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+      }
+    }
+
+    .successInfo {
+      background: c.$Color-background-muted;
+      border: 1px solid c.$Color-border;
+      border-radius: c.$Border-radius;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      
+      h4 {
+        color: c.$Color-success;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      h3, p {
+        color: c.$Color-text-primary;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    .buttonGroup {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      
+      button {
+        @include m.globalButton(c.$Color-primary);
+        flex: 1;
+        max-width: 200px;
+      }
+    }
+
+    .msg {
+      color: c.$Color-danger;
+      font-size: 0.875rem;
+      text-align: center;
+      margin-top: 1rem;
+      min-height: 1.25rem;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+@use "../../global/colors" as c;
+@use "../../global/mixin" as m;
+
+.main {}
+
+.box {
+  padding: 30px;
+  width: clamp(480px, 30vw, 500px);
+  background-color: #F5F5F5;
+  border-radius: 10px;
+  margin-left: 10px;
+
+  .cartItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .name {
+      flex: 1;
+    }
+
+    .quantity {
+      flex: 1;
+      margin: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      button {
+        padding: 5px;
+      }
+    }
+
+    .price {
+      text-align: end;
+      flex: 1;
+      font-weight: bold;
+    }
+  }
+
+  .btnContainer {
+    display: flex;
+    gap: 10px;
+  }
+
+  .checkout {
+    background: black;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+
+  .reset {
+    background-color: transparent;
+    color: black;
+    border: solid 1px black;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+
+  .msg {
+    color: red;
+  }
+
+  .cartBtn {
+    cursor: pointer;
+  }
+
+  .print {
+    cursor: pointer;
+    background: c.$Color-primary;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 5px;
+    margin: 20px 0px;
+  }
+}

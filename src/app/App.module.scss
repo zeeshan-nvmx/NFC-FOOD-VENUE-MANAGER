@@ -1,0 +1,11 @@
+@use "../global/mixin" as m;
+@use "../global/colors" as c;
+
+.main {
+  width: 100%;
+  min-height: 100vh;
+  background: c.$Color-background;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}

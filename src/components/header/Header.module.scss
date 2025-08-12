@@ -1,0 +1,109 @@
+@use "../../global/colors" as c;
+
+.main {
+  background: c.$Color-background-card;
+  border-bottom: 1px solid c.$Color-border;
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  
+  .headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    .left {
+      .pageTitle {
+        font-size: 1.875rem;
+        font-weight: 800;
+        color: c.$Color-text-primary;
+        margin-bottom: 0.25rem;
+        letter-spacing: -0.025em;
+      }
+      
+      .breadcrumb {
+        color: c.$Color-text-muted;
+        font-size: 0.875rem;
+        font-weight: 500;
+        
+        .breadcrumbItem {
+          display: inline;
+          
+          &:not(:last-child)::after {
+            content: " / ";
+            margin: 0 0.5rem;
+            color: c.$Color-text-muted;
+          }
+          
+          &:last-child {
+            color: c.$Color-primary;
+          }
+        }
+      }
+    }
+    
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      .userWelcome {
+        text-align: right;
+        
+        .greeting {
+          font-size: 0.875rem;
+          color: c.$Color-text-secondary;
+          margin-bottom: 0.125rem;
+        }
+        
+        .userName {
+          font-weight: 600;
+          color: c.$Color-text-primary;
+          font-size: 1rem;
+        }
+      }
+      
+      .role {
+        background: linear-gradient(135deg, c.$Color-primary, c.$Color-primary-light);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: c.$Border-radius-full;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.025em;
+        box-shadow: 0 2px 4px rgba(26, 54, 93, 0.2);
+      }
+      
+      .avatar {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, c.$Color-accent, c.$Color-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .headerContent {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      
+      .left .pageTitle {
+        font-size: 1.5rem;
+      }
+      
+      .right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  }
+}

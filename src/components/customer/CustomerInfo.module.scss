@@ -1,0 +1,27 @@
+@use "../../global/colors" as c;
+@use "../../global/mixin" as m;
+
+.main {
+  padding: 10px;
+  width: 500px;
+  .form {
+    @include m.globalFormContainer();
+    .btnContainer {
+      @include m.globalBtnContainer();
+    }
+    button {
+      @include m.globalButton(c.$Color-primary);
+      margin-top: 50px;
+    }
+  }
+  .itemsContainer {
+    @include m.globalItemContainer();
+  }
+
+  .inputLabel {
+    @include m.globalInputLabel();
+  }
+  .msg{
+    color: red;
+  }
+}

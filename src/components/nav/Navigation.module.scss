@@ -1,0 +1,164 @@
+@use "../../global/colors" as c;
+@use "../../global/mixin" as m;
+
+.main {
+  background: c.$Color-background;
+  border-bottom: 1px solid c.$Color-border;
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height: auto;
+
+  .linkContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+
+      .logoText {
+        text-decoration: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: c.$Color-primary;
+        letter-spacing: -0.025em;
+      }
+
+      .icon {
+        display: none;
+        cursor: pointer;
+        color: c.$Color-text-secondary;
+        font-size: 1.5rem;
+        padding: 0.5rem;
+        border-radius: c.$Border-radius;
+        
+        &:hover {
+          background-color: c.$Color-background-hover;
+          color: c.$Color-primary;
+        }
+
+        @media (max-width: 768px) {
+          display: block;
+        }
+      }
+    }
+
+    .navLinks {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      @media (max-width: 768px) {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: c.$Color-background-card;
+        flex-direction: column;
+        padding: 1rem;
+        border-bottom: 1px solid c.$Color-border;
+        box-shadow: c.$Color-box-shadow;
+
+        &.mobileOpen {
+          display: flex;
+        }
+      }
+
+      .link {
+        text-decoration: none;
+        color: c.$Color-text-secondary;
+        padding: 0.5rem 0.75rem;
+        border-radius: c.$Border-radius;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background-color: c.$Color-background-hover;
+          color: c.$Color-text-primary;
+        }
+
+        @media (max-width: 768px) {
+          width: 100%;
+          justify-content: flex-start;
+          padding: 1rem;
+          border-radius: c.$Border-radius;
+        }
+      }
+
+      .userSection {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: 1rem;
+        padding-left: 1rem;
+        border-left: 1px solid c.$Color-border;
+
+        @media (max-width: 768px) {
+          border-left: none;
+          border-top: 1px solid c.$Color-border;
+          margin-left: 0;
+          padding-left: 0;
+          padding-top: 1rem;
+          width: 100%;
+        }
+
+        .userInfo {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+
+          @media (max-width: 768px) {
+            align-items: flex-start;
+          }
+
+          .userName {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: c.$Color-text-primary;
+          }
+
+          .userRole {
+            font-size: 0.75rem;
+            color: c.$Color-text-muted;
+            text-transform: capitalize;
+          }
+        }
+
+        .logoutBtn {
+          background: c.$Color-danger;
+          color: white;
+          border: none;
+          padding: 0.5rem 1rem;
+          border-radius: c.$Border-radius;
+          cursor: pointer;
+          font-size: 0.875rem;
+          font-weight: 500;
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+
+          &:hover {
+            background: darken(c.$Color-danger, 10%);
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+}

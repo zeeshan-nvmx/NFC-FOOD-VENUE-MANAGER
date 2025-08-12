@@ -1,0 +1,38 @@
+@use "../../global/colors" as c;
+@use "../../global/mixin" as m;
+
+.main {
+  @include m.globalAllItemContainer();
+
+  .view {
+    cursor: pointer;
+    background-color: c.$Color-primary;
+    padding: 0.5rem 1rem;
+    border-radius: c.$Border-radius;
+    color: white;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: c.$Color-primary-light;
+      box-shadow: c.$Color-box-shadow;
+    }
+  }
+
+  .delete {
+    font-size: 1.25rem;
+    color: c.$Color-danger;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: c.$Border-radius-sm;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(220, 38, 38, 0.1);
+      transform: scale(1.1);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use "../../global/colors" as c;
+
+.main {
+  background: c.$Color-background-card;
+  border-radius: c.$Border-radius-lg;
+  padding: 2rem;
+  box-shadow: c.$Color-box-shadow;
+  border: 1px solid c.$Color-border-light;
+  margin-top: 2rem;
+
+  .title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: c.$Color-text-primary;
+    margin-bottom: 1.5rem;
+  }
+
+  .userInfo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+
+    .infoItem {
+      padding: 1rem;
+      background: c.$Color-background-secondary;
+      border-radius: c.$Border-radius;
+      border: 1px solid c.$Color-border;
+
+      .label {
+        font-weight: 600;
+        color: c.$Color-text-secondary;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .value {
+        color: c.$Color-text-primary;
+        font-weight: 500;
+      }
+    }
+  }
+}

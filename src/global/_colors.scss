@@ -1,0 +1,46 @@
+// Shadcn-inspired Black & White Theme
+$Color-primary: #0a0a0a;           // Pure black for buttons/accents
+$Color-primary-light: #262626;     // Dark gray
+$Color-primary-dark: #000000;      // True black
+$Color-secondary: #737373;         // Medium gray
+$Color-accent: #a1a1aa;            // Light gray accent
+$Color-success: #16a34a;           // Green
+$Color-warning: #ca8a04;           // Orange
+$Color-danger: #dc2626;            // Red
+$Color-info: #2563eb;              // Blue
+
+// Background colors - Pure white theme with subtle grays
+$Color-background: #ffffff;
+$Color-background-secondary: #fafafa;
+$Color-background-table: #f9f9f9;
+$Color-background-card: #ffffff;
+$Color-background-hover: #f4f4f5;
+$Color-background-muted: #f4f4f5;
+
+// Text colors - High contrast black/white
+$Color-text-primary: #0a0a0a;      // Pure black
+$Color-text-secondary: #737373;    // Medium gray
+$Color-text-muted: #a1a1aa;        // Light gray
+$Color-text-inverse: #ffffff;      // White text
+$Color-text-accent: #0a0a0a;       // Black accent text
+
+// Border and shadow - Very subtle, shadcn-style
+$Color-border: #e4e4e7;
+$Color-border-light: #f4f4f5;
+$Color-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$Color-box-shadow-lg: 0 2px 4px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+$Color-box-shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+
+// Border radius - Cleaner, smaller
+$Border-radius: 6px;
+$Border-radius-sm: 3px;
+$Border-radius-lg: 8px;
+$Border-radius-full: 9999px;
+
+// Legacy support (maintaining old variable names for compatibility)
+$Color-background-white: #ffffff;
+$Color-primary-accent: #1e293b;
+$Color-primary-accent-gray: #64748b;
+$Color-primary-logo: #2563eb;
+
+

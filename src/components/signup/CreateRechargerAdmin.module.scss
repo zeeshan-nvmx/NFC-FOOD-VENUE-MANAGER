@@ -1,0 +1,53 @@
+@use "../../global/colors" as c;
+@use "../../global/mixin" as m;
+
+.main {
+  @include m.globalFormContainer();
+  max-width: 600px;
+  margin: 0 auto;
+
+  form {
+    .formGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .inputGroup {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: c.$Color-text-primary;
+      }
+
+      input,
+      select {
+        @include m.globalInput();
+      }
+    }
+
+    .buttonGroup {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      
+      button {
+        @include m.globalButton(c.$Color-primary);
+        flex: 1;
+        max-width: 200px;
+      }
+    }
+
+    .msg {
+      color: c.$Color-danger;
+      font-size: 0.875rem;
+      text-align: center;
+      margin-top: 1rem;
+      min-height: 1.25rem;
+    }
+  }
+}

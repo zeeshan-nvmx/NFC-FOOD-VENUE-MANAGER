@@ -1,0 +1,539 @@
+@use "./colors" as c;
+$Breakpoint-maxScreen: 2400px;
+//$Breakpoint-maxScreen: 1500px;
+$Breakpoint-desktop: 1024px;
+$Breakpoint-tablet: 768px;
+$Breakpoint-mobile: 480px;
+
+@mixin containerBorder() {
+  //background: $color;
+  //border: solid;
+  width: 100%;
+  padding-left: 10%;
+  padding-right: 10%;
+
+  @media screen and (max-width: $Breakpoint-tablet) {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  @media screen and (min-width: $Breakpoint-maxScreen) {
+    width: $Breakpoint-maxScreen;
+  }
+}
+
+@mixin maxScreenBreakPoint() {
+
+  @media screen and (min-width: $Breakpoint-maxScreen) {
+    max-width: $Breakpoint-maxScreen;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@mixin globalInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid c.$Color-border;
+  border-radius: c.$Border-radius;
+  font-size: 0.875rem;
+  background: c.$Color-background;
+  color: c.$Color-text-primary;
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+
+  &:focus {
+    outline: none;
+    border-color: c.$Color-primary;
+    box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.1);
+  }
+
+  &::placeholder {
+    color: c.$Color-text-muted;
+  }
+
+  &:disabled {
+    background: c.$Color-background-table;
+    color: c.$Color-text-muted;
+    cursor: not-allowed;
+  }
+}
+
+@mixin globalPadding {
+  padding: 0px 10%;
+
+  @media only screen and (max-width: 768px) {
+    padding: 0px 5%;
+  }
+}
+
+@mixin globalForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: clamp(250px, 30vw, 350px);
+  margin-bottom: 20px;
+}
+
+@mixin globalButton($color: c.$Color-primary, $variant: "primary") {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: c.$Border-radius;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+
+  @if $variant == "primary" {
+    background: $color;
+    color: white;
+    border-color: $color;
+
+    &:hover {
+      background: c.$Color-primary-light;
+      border-color: c.$Color-primary-light;
+      box-shadow: c.$Color-box-shadow;
+    }
+  } @else if $variant == "secondary" {
+    background: c.$Color-background;
+    color: $color;
+    border-color: c.$Color-border;
+
+    &:hover {
+      background: c.$Color-background-hover;
+      border-color: c.$Color-border;
+    }
+  } @else if $variant == "outline" {
+    background: transparent;
+    color: $color;
+    border-color: c.$Color-border;
+
+    &:hover {
+      background: c.$Color-background-hover;
+    }
+  }
+
+  &:active {
+    background: c.$Color-primary-dark;
+  }
+
+  &:disabled {
+    background: c.$Color-text-muted;
+    color: white;
+    border-color: c.$Color-text-muted;
+    cursor: not-allowed;
+
+    &:hover {
+      background: c.$Color-text-muted;
+      border-color: c.$Color-text-muted;
+    }
+  }
+}
+
+@mixin globalTitle {
+  font-size: 2rem;
+}
+
+@mixin globalSubTitle {
+  font-size: 0.8rem;
+  text-align: justify;
+  color: c.$Color-primary-accent-light;
+}
+
+@mixin globalArticle {
+  font-size: 0.9rem;
+  color: c.$Color-primary-accent-dark;
+  text-align: justify;
+}
+
+@mixin globalHover() {
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-font-smoothing: antialiased;
+  will-change: transform;
+
+  &:hover {
+    transform: scale(1.03) perspective(1px);
+  }
+}
+
+@mixin globalMessage {
+  color: red;
+  height: 15px;
+  text-align: center;
+}
+
+@mixin globalBtnContainer {
+  display: flex;
+  gap: 10px;
+}
+
+@mixin globalTableContainer {
+  background: c.$Color-background-card;
+  border-radius: c.$Border-radius-lg;
+  overflow: hidden;
+  box-shadow: c.$Color-box-shadow;
+  border: 1px solid c.$Color-border-light;
+
+  .tableHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid c.$Color-border;
+    
+    .tableTitle {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: c.$Color-text-primary;
+    }
+
+    .tableActions {
+      display: flex;
+      gap: 0.5rem;
+    }
+  }
+
+  .tableWrapper {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    thead {
+      background: c.$Color-primary;
+      
+      th {
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        color: white;
+        font-size: 0.875rem;
+        letter-spacing: 0.025em;
+        white-space: nowrap;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid c.$Color-border-light;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: c.$Color-background-hover;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &.disabled-row {
+          background-color: rgba(229, 62, 62, 0.05);
+          color: c.$Color-danger;
+          
+          &:hover {
+            background-color: rgba(229, 62, 62, 0.1);
+          }
+        }
+      }
+
+      td {
+        padding: 1rem;
+        color: c.$Color-text-primary;
+        max-width: 300px;
+        
+        &.leftAlign {
+          text-align: left;
+        }
+
+        &.centerAlign {
+          text-align: center;
+        }
+
+        &.rightAlign {
+          text-align: right;
+        }
+      }
+    }
+
+    .actionButtons {
+      display: flex;
+      gap: 0.5rem;
+      
+      .actionBtn {
+        padding: 0.25rem 0.5rem;
+        border-radius: c.$Border-radius-sm;
+        border: none;
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        
+        &.edit {
+          background: c.$Color-info;
+          color: white;
+          
+          &:hover {
+            background: darken(c.$Color-info, 10%);
+          }
+        }
+        
+        &.delete {
+          background: c.$Color-danger;
+          color: white;
+          
+          &:hover {
+            background: darken(c.$Color-danger, 10%);
+          }
+        }
+        
+        &.view {
+          background: c.$Color-secondary;
+          color: white;
+          
+          &:hover {
+            background: darken(c.$Color-secondary, 10%);
+          }
+        }
+      }
+    }
+
+    .deleteIcon {
+      color: c.$Color-danger;
+      font-size: 1.125rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: c.$Border-radius-sm;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: rgba(229, 62, 62, 0.1);
+        transform: scale(1.1);
+      }
+    }
+
+    .icon {
+      font-size: 1.125rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: c.$Border-radius-sm;
+      transition: all 0.2s ease;
+      color: c.$Color-text-secondary;
+
+      &:hover {
+        background: c.$Color-background-hover;
+        color: c.$Color-primary;
+        transform: scale(1.1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: c.$Border-radius-full;
+      font-size: 0.75rem;
+      font-weight: 600;
+      
+      &.success {
+        background: rgba(72, 187, 120, 0.1);
+        color: c.$Color-success;
+      }
+      
+      &.warning {
+        background: rgba(237, 137, 54, 0.1);
+        color: c.$Color-warning;
+      }
+      
+      &.danger {
+        background: rgba(229, 62, 62, 0.1);
+        color: c.$Color-danger;
+      }
+      
+      &.info {
+        background: rgba(66, 153, 225, 0.1);
+        color: c.$Color-info;
+      }
+    }
+  }
+}
+
+@mixin globalFormContainer {
+  background: c.$Color-background-card;
+  border-radius: c.$Border-radius-lg;
+  padding: 2rem;
+  box-shadow: c.$Color-box-shadow;
+  border: 1px solid c.$Color-border-light;
+  
+  .formTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: c.$Color-text-primary;
+    margin-bottom: 2rem;
+  }
+
+  .formGrid {
+    display: grid;
+    gap: 2rem;
+    
+    &.twoColumn {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem 2rem;
+    }
+  }
+
+  .inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: c.$Color-text-primary;
+      margin-bottom: 0.5rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 1px solid c.$Color-border;
+      border-radius: c.$Border-radius;
+      font-size: 0.875rem;
+      background: c.$Color-background;
+      color: c.$Color-text-primary;
+      transition: all 0.2s ease;
+      margin-bottom: 0;
+
+      &:focus {
+        outline: none;
+        border-color: c.$Color-primary;
+        box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.1);
+      }
+
+      &::placeholder {
+        color: c.$Color-text-muted;
+      }
+
+      &:disabled {
+        background: c.$Color-background-secondary;
+        color: c.$Color-text-muted;
+        cursor: not-allowed;
+      }
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    small {
+      color: c.$Color-text-muted;
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .msg {
+    color: c.$Color-danger;
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .buttonGroup {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    
+    @media (max-width: 640px) {
+      flex-direction: column;
+    }
+  }
+}
+
+@mixin globalItemContainer() {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  .btnBox {
+    display: flex;
+    gap: 10px;
+  }
+
+  .remove {
+    color: red;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  .add {
+    color: green;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+}
+
+@mixin globalInputLabel() {
+  font-size: .8rem;
+  color: gray;
+  transform: translate(0px,5px);
+}
+
+@mixin globalAllItemContainer() {
+  padding: 20px;
+
+  .container {
+    padding-block: 10px;
+
+    .tableContainer {
+      @include globalTableContainer();
+    }
+
+    .btnContainer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 30px;
+
+      .btn {
+        border-radius: c.$Border-radius;
+        width: 150px;
+        border: none;
+        color: white;
+        padding: 10px;
+        background: c.$Color-primary;
+        cursor: pointer;
+      }
+
+      .btn:disabled {
+        background: rgb(194, 194, 194);
+      }
+
+      .currentPg {
+        color: gray;
+        font-size: 0.8rem
+      }
+    }
+  }
+}
